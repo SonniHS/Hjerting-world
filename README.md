@@ -35,6 +35,60 @@ vælg **Hjerting** under Singleplayer.
 **Server (Paper 26.3):** Pak zip-filen ud i server-mappen, så du får `Hjerting/` ved siden af `server.properties`.
 Sæt derefter `level-name=Hjerting`. Vi anbefaler `gamemode=creative` og `spawn-protection=0`.
 
+## Spil fra telefon eller tablet
+
+Minecraft på telefon, tablet, Windows og konsol er Bedrock Edition. Den kan ikke åbne en Java-verden som
+singleplayer, men den kan logge ind på en Paper-server med plugins **Geyser** og **Floodgate**. Sådan kører vores egen
+server derhjemme, og vi spiller på den fra iPhone.
+
+1. Læg [Geyser-Spigot](https://geysermc.org/download) og [Floodgate](https://geysermc.org/download?project=floodgate)
+   i serverens `plugins`-mappe og genstart serveren.
+2. Åbn **UDP-port 19132** ud over Java-porten TCP 25565.
+3. I Minecraft på telefonen: **Spil → Servere → Tilføj server**. Skriv serverens IP-adresse og port **19132**.
+
+Med Floodgate logger Bedrock-spillere ind med deres Microsoft-konto og skal ikke have en Java-konto. Bruger du
+allowlist, tilføjer du dem med `fwhitelist add <gamertag>`. Opdater Geyser, når Minecraft-appen bliver opdateret,
+ellers kan telefonen ikke komme ind.
+
+Med Docker, hvor verdenen ligger i `mc/data/Hjerting/`:
+
+```bash
+docker run -d --name hjerting -p 25565:25565 -p 19132:19132/udp -v "$PWD/mc/data:/data" \
+  -e EULA=TRUE -e TYPE=PAPER -e VERSION=26.3 -e LEVEL=Hjerting -e MODE=creative -e SPAWN_PROTECTION=0 \
+  -e PLUGINS=https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot,https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot \
+  itzg/minecraft-server
+```
+
+Vores egen server er privat for familie og venner. Vil du besøge Hjerting, så kør din egen kopi.
+
+## Sådan er den bygget
+
+Byen er genereret af Python-scripts, ikke bygget i hånden. Hovedgeneratoren læser bygningsomrids og veje fra
+OpenStreetMap og terrænhøjder fra Danmarks Højdemodel og skriver Minecraft-regionsfiler direkte. BBR giver etager og
+materialer, og luftfoto og skråfoto giver tagfarver, tagformer og facader. Senere rettelser bliver lagt ind i den
+kørende verden som beskyttede `setblock`-kommandoer, der kun ændrer en blok, hvis den stadig er, som generatoren
+efterlod den. Det, børnene har bygget, bliver derfor ikke overskrevet.
+
+Koden er skrevet med AI-agenter:
+
+- **Claude Code** (Anthropic) er hovedagenten. Den skrev generatoren, delte arbejdet op i features (veje, haver,
+  gadelys, kysten, husene kvarter for kvarter) og gennemgik og flettede resultaterne.
+- Hver feature fik en **bygger-agent**, der skrev scriptet, og en separat **checker-agent**, der skrev et uafhængigt
+  kontrolscript: renderinger, simulering af Minecrafts fysik og sammenligning med luftfoto. En feature kom først
+  ind i verdenen, når checkeren var bestået.
+- **Codex** (OpenAI) og **Antigravity** (Google) byggede et par af features, blandt andet gadelys og indkørsler.
+
+Jeg bestemte, hvad der skulle bygges, gik rundt i verdenen for at finde fejl og godkendte hver ændring, før den kom
+ind. Projektet har omkring 150 generatorscripts og 60 kontrolscripts.
+
+## Licens
+
+Verdenen er udgivet under [Creative Commons Kreditering 4.0 (CC BY 4.0)](LICENSE). Du må bruge, ændre og dele den,
+også kommercielt, når du krediterer "Hjerting i Minecraft af SonniHS" og datakilderne nedenfor. Kortdata fra
+OpenStreetMap er fortsat omfattet af ODbL.
+
+Ikke et officielt Minecraft-produkt. Ikke godkendt af eller tilknyttet Mojang eller Microsoft.
+
 ## Kilder og kreditering
 
 - Kortdata © [OpenStreetMap](https://www.openstreetmap.org/copyright)-bidragydere, tilgængelige under Open Database
@@ -82,6 +136,61 @@ Minecraft and pick **Hjerting** in Singleplayer.
 
 **Server (Paper 26.3):** Unzip it into the server folder so that `Hjerting/` sits next to `server.properties`. Then
 set `level-name=Hjerting`. Recommended: `gamemode=creative` and `spawn-protection=0`.
+
+### Playing from a phone or tablet
+
+Minecraft on phones, tablets, Windows and consoles is Bedrock Edition. It cannot open a Java world in single-player,
+but it can join a Paper server that runs the **Geyser** and **Floodgate** plugins. That is how our own server at home
+runs, and we join it from an iPhone.
+
+1. Put [Geyser-Spigot](https://geysermc.org/download) and [Floodgate](https://geysermc.org/download?project=floodgate)
+   in the server's `plugins` folder and restart the server.
+2. Open **UDP port 19132** as well as the Java port TCP 25565.
+3. In Minecraft on the phone: **Play → Servers → Add Server**. Enter the server's IP address and port **19132**.
+
+With Floodgate, Bedrock players sign in with their Microsoft account and need no Java account. If you use an
+allowlist, add them with `fwhitelist add <gamertag>`. Update Geyser when the Minecraft app updates, or phones will
+not be able to connect.
+
+With Docker, with the world in `mc/data/Hjerting/`:
+
+```bash
+docker run -d --name hjerting -p 25565:25565 -p 19132:19132/udp -v "$PWD/mc/data:/data" \
+  -e EULA=TRUE -e TYPE=PAPER -e VERSION=26.3 -e LEVEL=Hjerting -e MODE=creative -e SPAWN_PROTECTION=0 \
+  -e PLUGINS=https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot,https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot \
+  itzg/minecraft-server
+```
+
+Our own server is private, for family and friends. To visit Hjerting, run your own copy.
+
+### How it was built
+
+The village is generated by Python scripts, not built by hand. The main generator reads building outlines and roads
+from OpenStreetMap and ground heights from the Danish Elevation Model and writes Minecraft region files directly. BBR
+supplies storeys and materials; aerial and oblique photos supply roof colours, roof shapes and facades. Later fixes go
+into the running world as guarded `setblock` commands that change a block only if it is still what the generator
+left there, so nothing the kids have built gets overwritten.
+
+The code was written with AI agents:
+
+- **Claude Code** (Anthropic) is the lead agent. It wrote the generator, split the work into features (roads,
+  gardens, street lights, the coast, the houses quarter by quarter) and reviewed and merged the results.
+- Each feature got a **builder agent** that wrote the script and a separate **checker agent** that wrote an
+  independent QA script: renders, a simulation of Minecraft's block physics and comparison with aerial photos. A
+  feature went into the world only after its checker passed.
+- **Codex** (OpenAI) and **Antigravity** (Google) built a few of the features, among them street lights and
+  driveways.
+
+I decided what to build, walked the world looking for mistakes and approved every change before it went in. The
+project has about 150 generator scripts and 60 QA scripts.
+
+### Licence
+
+The world is released under [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE). You may use, change and share
+it, commercially too, as long as you credit "Hjerting in Minecraft by SonniHS" and the data sources below. Map data
+from OpenStreetMap remains under the ODbL.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 ### Sources and credits
 
