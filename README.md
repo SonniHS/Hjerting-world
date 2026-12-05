@@ -77,6 +77,10 @@ Koden er skrevet med AI-agenter:
   kontrolscript: renderinger, simulering af Minecrafts fysik og sammenligning med luftfoto. En feature kom først
   ind i verdenen, når checkeren var bestået.
 - **Codex** (OpenAI) og **Antigravity** (Google) byggede et par af features, blandt andet gadelys og indkørsler.
+- **Qwen3-Coder** kørte lokalt på min Mac og tog de mekaniske masseændringer, hvor den samme rettelse skulle laves
+  i mange filer.
+- Alle agenterne kørte i **Herdr**, en agent-multiplexer med én fane pr. feature, så bygger, checker og hovedagent
+  arbejdede side om side.
 
 Jeg bestemte, hvad der skulle bygges, gik rundt i verdenen for at finde fejl og godkendte hver ændring, før den kom
 ind. Projektet har omkring 150 generatorscripts og 60 kontrolscripts.
@@ -180,6 +184,10 @@ The code was written with AI agents:
   feature went into the world only after its checker passed.
 - **Codex** (OpenAI) and **Antigravity** (Google) built a few of the features, among them street lights and
   driveways.
+- **Qwen3-Coder**, running locally on my Mac, did the bulk mechanical edits where the same change had to be made
+  across many files.
+- All the agents ran in **Herdr**, an agent multiplexer with one tab per feature, so builder, checker and lead agent
+  worked side by side.
 
 I decided what to build, walked the world looking for mistakes and approved every change before it went in. The
 project has about 150 generator scripts and 60 QA scripts.
