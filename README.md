@@ -6,6 +6,10 @@ Hjerting er en gammel strand- og fiskerby ved Ho Bugt og Vadehavet, nordvest for
 byen bygget i Minecraft i skala 1:1, så 1 blok svarer til 1 meter. Alt er bygget ud fra åbne danske data: højdemodellen,
 luftfoto og skråfoto, BBR og OpenStreetMap.
 
+**Vil du bare spille?** Gå til **[sonnihs.github.io/Hjerting-world](https://sonnihs.github.io/Hjerting-world/)**. Siden
+forklarer trin for trin, hvordan man henter verdenen på iPad, telefon, pc, Mac, Chromebook og konsol, og hvordan man
+spiller sammen.
+
 ## Hvad er med
 
 - **Villakvartererne.** Over tusind huse med rigtige omrids, tagformer, tagvinkler og farver efter luftfoto og
@@ -37,8 +41,14 @@ Sæt derefter `level-name=Hjerting`. Vi anbefaler `gamemode=creative` og `spawn-
 
 ## Spil fra telefon eller tablet
 
-Minecraft på telefon, tablet, Windows og konsol er Bedrock Edition. Den kan ikke åbne en Java-verden som
-singleplayer, men den kan logge ind på en Paper-server med plugins **Geyser** og **Floodgate**. Sådan kører vores egen
+Minecraft på telefon, tablet, Windows og konsol er Bedrock Edition. **Den nemmeste vej er Bedrock-udgaven af verdenen:**
+hent `Hjerting.mcworld` fra den seneste udgivelse og åbn filen, så henter Minecraft verdenen ind (kræver Bedrock 1.26.60
+eller nyere). Den er lavet med [Chunker](https://github.com/HiveGamesOSS/Chunker) og er i kreativ tilstand, uden
+monstre og med TNT slået fra. De fortøjede både ved molerne er ikke med. Se
+[guiden](https://sonnihs.github.io/Hjerting-world/) for alle måder at spille på, også sammen.
+
+Vil du hellere have én fælles verden, kan Bedrock også logge ind på en Paper-server med plugins **Geyser** og
+**Floodgate**. Sådan kører vores egen
 server derhjemme, og vi spiller på den fra iPhone.
 
 1. Læg [Geyser-Spigot](https://geysermc.org/download) og [Floodgate](https://geysermc.org/download?project=floodgate)
@@ -111,6 +121,9 @@ Hjerting is an old seaside and fishing village on Ho Bay and the Wadden Sea, nor
 whole village built in Minecraft at a 1:1 scale, where 1 block is 1 metre. Everything is built from open Danish data:
 the national elevation model, aerial and oblique photos, the building register (BBR) and OpenStreetMap.
 
+**Just want to play?** The step-by-step guide (in Danish) is at
+**[sonnihs.github.io/Hjerting-world](https://sonnihs.github.io/Hjerting-world/)**.
+
 ### What is in it
 
 - **The residential quarters.** More than a thousand houses with real outlines, roof shapes, pitches and colours taken
@@ -143,8 +156,12 @@ set `level-name=Hjerting`. Recommended: `gamemode=creative` and `spawn-protectio
 
 ### Playing from a phone or tablet
 
-Minecraft on phones, tablets, Windows and consoles is Bedrock Edition. It cannot open a Java world in single-player,
-but it can join a Paper server that runs the **Geyser** and **Floodgate** plugins. That is how our own server at home
+Minecraft on phones, tablets, Windows and consoles is Bedrock Edition. **The easiest way is the Bedrock copy of the
+world:** download `Hjerting.mcworld` from the latest release and open it, and Minecraft imports it (needs Bedrock
+1.26.60 or newer). It was converted with [Chunker](https://github.com/HiveGamesOSS/Chunker) and is set to creative,
+peaceful and TNT off. The moored boats at the jetties are not included.
+
+For one shared world, Bedrock can also join a Paper server that runs the **Geyser** and **Floodgate** plugins. That is how our own server at home
 runs, and we join it from an iPhone.
 
 1. Put [Geyser-Spigot](https://geysermc.org/download) and [Floodgate](https://geysermc.org/download?project=floodgate)
